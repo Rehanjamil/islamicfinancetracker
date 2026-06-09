@@ -1,0 +1,54 @@
+CREATE TABLE transaction_entity (
+  id TEXT NOT NULL PRIMARY KEY,
+  sort_index INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  amount REAL NOT NULL,
+  type TEXT NOT NULL,
+  category_label TEXT NOT NULL,
+  account_name TEXT NOT NULL,
+  date_label TEXT NOT NULL
+);
+
+selectAllTransactions:
+SELECT id, title, amount, type, category_label, account_name, date_label
+FROM transaction_entity
+ORDER BY sort_index ASC;
+
+selectTransactionById:
+SELECT id, title, amount, type, category_label, account_name, date_label
+FROM transaction_entity
+WHERE id = ?;
+
+selectNextTransactionSortIndex:
+SELECT COALESCE(MAX(sort_index), -1) + 1
+FROM transaction_entity;
+
+insertTransaction:
+INSERT INTO transaction_entity(
+  id,
+  sort_index,
+  title,
+  amount,
+  type,
+  category_label,
+  account_name,
+  date_label
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+updateTransaction:
+UPDATE transaction_entity
+SET title = ?,
+    amount = ?,
+    type = ?,
+    category_label = ?,
+    account_name = ?,
+    date_label = ?
+WHERE id = ?;
+
+deleteTransactionById:
+DELETE FROM transaction_entity
+WHERE id = ?;
+
+deleteAllTransactions:
+DELETE FROM transaction_entity;

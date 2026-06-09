@@ -1,0 +1,55 @@
+CREATE TABLE account_entity (
+  id TEXT NOT NULL PRIMARY KEY,
+  sort_index INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  balance REAL NOT NULL,
+  shariah_status TEXT NOT NULL,
+  note TEXT NOT NULL
+);
+
+countAccounts:
+SELECT COUNT(*)
+FROM account_entity;
+
+selectAllAccounts:
+SELECT id, name, category, balance, shariah_status, note
+FROM account_entity
+ORDER BY sort_index ASC;
+
+selectAccountById:
+SELECT id, name, category, balance, shariah_status, note
+FROM account_entity
+WHERE id = ?;
+
+selectNextAccountSortIndex:
+SELECT COALESCE(MAX(sort_index), -1) + 1
+FROM account_entity;
+
+insertAccount:
+INSERT INTO account_entity(
+  id,
+  sort_index,
+  name,
+  category,
+  balance,
+  shariah_status,
+  note
+)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+updateAccount:
+UPDATE account_entity
+SET name = ?,
+    category = ?,
+    balance = ?,
+    shariah_status = ?,
+    note = ?
+WHERE id = ?;
+
+deleteAccountById:
+DELETE FROM account_entity
+WHERE id = ?;
+
+deleteAllAccounts:
+DELETE FROM account_entity;

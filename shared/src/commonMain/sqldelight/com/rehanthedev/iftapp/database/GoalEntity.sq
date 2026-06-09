@@ -1,0 +1,51 @@
+CREATE TABLE goal_entity (
+  id TEXT NOT NULL PRIMARY KEY,
+  sort_index INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  target_amount REAL NOT NULL,
+  current_amount REAL NOT NULL,
+  deadline_label TEXT NOT NULL,
+  purpose TEXT NOT NULL
+);
+
+selectAllGoals:
+SELECT id, title, target_amount, current_amount, deadline_label, purpose
+FROM goal_entity
+ORDER BY sort_index ASC;
+
+selectGoalById:
+SELECT id, title, target_amount, current_amount, deadline_label, purpose
+FROM goal_entity
+WHERE id = ?;
+
+selectNextGoalSortIndex:
+SELECT COALESCE(MAX(sort_index), -1) + 1
+FROM goal_entity;
+
+insertGoal:
+INSERT INTO goal_entity(
+  id,
+  sort_index,
+  title,
+  target_amount,
+  current_amount,
+  deadline_label,
+  purpose
+)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+updateGoal:
+UPDATE goal_entity
+SET title = ?,
+    target_amount = ?,
+    current_amount = ?,
+    deadline_label = ?,
+    purpose = ?
+WHERE id = ?;
+
+deleteGoalById:
+DELETE FROM goal_entity
+WHERE id = ?;
+
+deleteAllGoals:
+DELETE FROM goal_entity;
